@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aprendiz IA — Ciencia del Energismo</title>
+<meta name="description" content="Respuestas estrictamente desde los 66 libros de la Biblioteca oficial, con cita exacta. Si no está en los libros, lo dice claro.">
+<link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+<header><div class="wrap">
+  <span class="badge">Solo desde los 66 libros de la Biblioteca oficial</span>
+  <h1>Aprendiz IA</h1>
+  <p class="tagline">Pregunta sobre las enseñanzas: respondo solo con lo que dicen los libros, con su cita exacta (libro → conferencia/sección → página). Si no está en los libros, te lo digo claro.</p>
+  <p class="tagline">Fuentes oficiales gratuitas: <a href="https://www.cienciadelenergismo.org/biblioteca">Biblioteca</a> · <a href="https://www.youtube.com/@CienciadelEnergismo">Videoteca</a></p>
+</div></header>
+<main class="wrap">
+  <section class="card">
+    <div id="chat-log" aria-live="polite"></div>
+    <div class="chat-row">
+      <input id="chat-input" type="text" placeholder="Escribe tu pregunta…" autocomplete="off">
+      <button type="button" id="chat-send">Preguntar</button>
+    </div>
+    <p class="muted" id="corpus-note"></p>
+  </section>
+</main>
+<footer class="wrap"><p>Informar, nunca convencer. El conocimiento del modelo no tiene autoridad doctrinal: mandan los libros.</p></footer>
+<script src="js/corpus.js"></script>
+<script src="js/agent.js"></script>
+<script src="js/chat.js"></script>
+</body>
+</html>
