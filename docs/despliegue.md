@@ -29,3 +29,27 @@ Hallazgos del corpus (sesión 2): `ImitaciondeCristo-TomasdeKempis.txt`
 vacío (190 bytes, solo saltos de página); «Anatomía oculta del Hombre»
 duplicado con otro nombre (mismo contenido). 65/66 libros con texto,
 12.757 páginas físicas, 47.483 pasajes.
+
+## v3 (8 dic 2026, ENE-APRENDIZ-ARREGLO-20261207)
+
+Verificación en vivo del v2: diseño y saludo correctos, pero
+«pranayama» respondía pasajes en crudo sin síntesis (Gemini no
+respondió: respaldo por reglas) y «capital de Francia» terminaba en
+error tras reintentos sin rechazo limpio (daba found:true con solo
+«capital» y disparaba Gemini).
+
+Cambios v3: rechazo estricto (2+ términos exigen 2 coincidencias),
+stemming -mente/-rse, búsqueda sobre 25 candidatos ordenada por
+términos coincidentes, índice invertido, extracto breve centrado en
+la frase del término, saludo local instantáneo en el frontend,
+timeout Gemini 15 s, prompt con pasajes recortados, logs de
+diagnóstico (`gemini no-ok status=… model=…`, `ask ms=… source=…`)
+y `/health` expone `geminiModel` (nunca la clave).
+
+Al redesplegar: verificar que `.github/workflows/keep-alive.yml`
+quede activo en el repo (ping a /health cada 10 min) y, tras el
+despliegue, repetir en vivo: «Hola», «Qué es el pranayama» (debe
+empezar con respuesta breve de Gemini, source=gemini en logs) y
+«¿Cuál es la capital de Francia?» (rechazo limpio inmediato). Si
+pranayama sigue en respaldo por reglas, revisar en logs el status
+de Gemini y el modelo de `/health`.
