@@ -107,7 +107,9 @@
   }
 
   function citation(passage) {
-    var parts = [passage.title, passage.section];
+    var parts = [passage.title];
+    // Sin sección real en el texto no se inventa ni se muestra ruido.
+    if (passage.section && passage.section !== 'Sin sección declarada') parts.push(passage.section);
     if (passage.page) parts.push('p. ' + passage.page);
     return parts.join(' → ');
   }
