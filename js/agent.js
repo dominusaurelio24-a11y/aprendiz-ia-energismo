@@ -27,16 +27,48 @@
     return cut.slice(0, cut.lastIndexOf(' ')) + '…';
   }
 
+  // Extracto centrado en la frase que contiene un término de la pregunta:
+  // nunca empieza a mitad de frase ni es un muro de pasaje en crudo.
+  function excerptAround(text, terms, max) {
+    var clean = String(text || '').replace(/\s+/g, ' ').trim();
+    var sentences = clean.split(/(?<=[.!?])\s+/).filter(Boolean);
+    var hit = -1;
+    for (var i = 0; i < sentences.length && hit < 0; i++) {
+      var norm = CORPUS.normalize(sentences[i]);
+      for (var j = 0; j < terms.length; j++) {
+        if (norm.indexOf(terms[j]) !== -1) { hit = i; break; }
+      }
+    }
+    if (hit < 0) return excerpt(clean, max);
+    var out = sentences[hit];
+    while (out.length < max && hit + 1 < sentences.length &&
+           out.length + 1 + sentences[hit + 1].length <= max) {
+      hit += 1; out += ' ' + sentences[hit];
+    }
+    return excerpt(out, max);
+  }
+
   function answer(index, question, options) {
     options = options || {};
     if (isGreeting(question)) {
       return { found: false, kind: 'greeting', citations: [], passages: [], source: 'rules',
         reply: 'Hola. Soy el Aprendiz IA de Ciencia del Energismo. Pregúntame sobre las enseñanzas —por ejemplo «¿Qué es el pranayama?» o «¿Qué dicen los libros sobre la respiración consciente?»— y te respondo solo desde los 66 libros de la Biblioteca oficial, con la cita exacta. Si algo no está en los libros, te lo digo claro.' };
     }
-    var results = CORPUS.search(index, question, options);
+    // Límite amplio: el pasaje con todos los términos puede no ser el
+    // de mayor TF-IDF; filtrar sobre solo 5 lo dejaba fuera.
+    var results = CORPUS.search(index, question,
+      Object.assign({}, options, { limit: options.limit || 25 }));
     // Evidencia suficiente: al menos un pasaje que cubra parte real de la
     // pregunta; si no, rechazo sin rellenar con conocimiento general.
-    var strong = results.filter(function (r) { return r.coverage >= 0.34; });
+    var terms = Array.from(new Set(CORPUS.tokenize(question)));
+    // Evidencia real: con 2+ términos deben coincidir al menos 2. Así
+    // «capital de Francia» (solo coincide «capital» en el corpus) se
+    // rechaza limpio sin llamar a Gemini, y «respiración consciente» pasa.
+    var strong = results.filter(function (r) {
+      return r.coverage >= 0.34 && (terms.length < 2 || r.matched >= 2);
+    }).sort(function (a, b) {
+      return (b.matched - a.matched) || (b.score - a.score);
+    });
     if (!strong.length) {
       return {
         found: false,
@@ -48,7 +80,7 @@
     }
     var top = strong.slice(0, options.maxPassages || 2);
     var lines = top.map(function (r) {
-      return '«' + excerpt(r.passage.text, 260) + '»\n— ' + CORPUS.citation(r.passage);
+      return '«' + excerptAround(r.passage.text, terms, 220) + '»\n— ' + CORPUS.citation(r.passage);
     });
     return {
       found: true,
@@ -66,7 +98,7 @@
   // pasajes no responden, debe decir que no está en los libros.
   function geminiPrompt(passages) {
     var evidence = passages.map(function (p, i) {
-      return '[' + (i + 1) + '] ' + CORPUS.citation(p) + '\n' + p.text;
+      return '[' + (i + 1) + '] ' + CORPUS.citation(p) + '\n' + excerpt(p.text, 700);
     }).join('\n\n');
     return [
       'Eres el Aprendiz IA de Ciencia del Energismo. Informas, nunca convences ni ruegas.',
@@ -82,5 +114,5 @@
     ].join('\n');
   }
 
-  return { answer: answer, geminiPrompt: geminiPrompt, SOURCES: SOURCES, isGreeting: isGreeting, excerpt: excerpt };
+  return { answer: answer, geminiPrompt: geminiPrompt, SOURCES: SOURCES, isGreeting: isGreeting, excerpt: excerpt, excerptAround: excerptAround };
 });

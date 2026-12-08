@@ -37,6 +37,12 @@
     busy = true; $('chat-send').disabled = true;
     input.value = '';
     addMsg(question, 'user');
+    // Saludos: respuesta local instantánea, sin despertar el servidor.
+    if (window.APRENDIZ && window.APRENDIZ.isGreeting(question)) {
+      addMsg(window.APRENDIZ.answer({ passages: [] }, question).reply, 'agent');
+      busy = false; $('chat-send').disabled = false; input.focus();
+      return;
+    }
     var wait = addMsg('Despertando el servidor y consultando los libros…', 'agent waiting');
     var slow = setTimeout(function () {
       wait.textContent = 'El servidor estaba dormido; sigue despertando, un momento…';
