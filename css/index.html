@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aprendiz IA — Ciencia del Energismo</title>
+<meta name="description" content="Respuestas estrictamente desde los 66 libros de la Biblioteca oficial, con cita exacta. Si no está en los libros, lo dice claro.">
+<link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+<header><div class="wrap">
+  <div class="brand">
+    <svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="9" fill="#f59e0b"/><g stroke="#fbbf24" stroke-width="3" stroke-linecap="round"><path d="M24 3v7M24 38v7M3 24h7M38 24h7M9 9l5 5M34 34l5 5M39 9l-5 5M14 34l-5 5"/></g></svg>
+    <div>
+      <span class="badge">Solo desde los 66 libros de la Biblioteca oficial</span>
+      <h1>Aprendiz IA</h1>
+      <p class="subtitle">Ciencia del Energismo</p>
+    </div>
+  </div>
+  <p class="tagline">Pregunta sobre las enseñanzas: respondo solo con lo que dicen los libros, con su cita exacta. Si no está en los libros, te lo digo claro.</p>
+  <p class="tagline">Fuentes oficiales gratuitas: <a href="https://www.cienciadelenergismo.org/biblioteca">Biblioteca</a> · <a href="https://www.youtube.com/@CienciadelEnergismo">Videoteca</a></p>
+</div></header>
+<main class="wrap">
+  <section class="card">
+    <div id="chat-log" aria-live="polite"></div>
+    <div class="chips">
+      <button type="button" class="chip">¿Qué es el pranayama?</button>
+      <button type="button" class="chip">¿Qué dicen los libros sobre la respiración consciente?</button>
+      <button type="button" class="chip">¿Qué es el desdoblamiento astral?</button>
+    </div>
+    <div class="chat-row">
+      <input id="chat-input" type="text" placeholder="Escribe tu pregunta…" autocomplete="off" enterkeyhint="send">
+      <button type="button" id="chat-send">Preguntar</button>
+    </div>
+    <p class="muted" id="corpus-note"></p>
+  </section>
+</main>
+<footer class="wrap"><p>Informar, nunca convencer. El conocimiento del modelo no tiene autoridad doctrinal: mandan los libros.</p></footer>
+<script src="js/corpus.js"></script>
+<script src="js/agent.js"></script>
+<script>window.BACKEND_URL = 'https://aprendiz-ia-energismo-backend.onrender.com';</script>
+<script src="js/chat.js"></script>
+</body>
+</html>
