@@ -1,0 +1,12 @@
+name: keep-alive-aprendiz
+# Mantiene despierto el backend Render free (duerme tras ~15 min sin uso).
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping /health
+        run: curl -fsS --max-time 90 https://aprendiz-ia-energismo-backend.onrender.com/health
