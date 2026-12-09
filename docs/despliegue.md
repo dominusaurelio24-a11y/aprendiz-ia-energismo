@@ -53,3 +53,37 @@ empezar con respuesta breve de Gemini, source=gemini en logs) y
 «¿Cuál es la capital de Francia?» (rechazo limpio inmediato). Si
 pranayama sigue en respaldo por reglas, revisar en logs el status
 de Gemini y el modelo de `/health`.
+
+
+## v4 (9 dic 2026, corrección de David 07:48)
+
+Veredicto de David: genérico, no razona, básico/corto, interfaz aburrida
+e ilógico. Diagnóstico del Supervisor: `/health` decía
+`gemini:true, gemini-2.0-flash`, pero ese modelo devuelve 404 al
+llamarlo; sin Gemini caía al respaldo y pegaba pasajes en crudo.
+
+Cambios v4:
+- Modelo efectivo en código: si `GEMINI_MODEL` falta o es
+  `gemini-2.0-flash` (muerto), se usa `gemini-flash-lite-latest`
+  aunque el env de Render no se toque; si el modelo configurado
+  falla, reintento único con el verificado antes del respaldo.
+  `/health` expone `geminiModel` efectivo y `geminiModelConfigured`.
+  En Render poner igualmente `GEMINI_MODEL=gemini-flash-lite-latest`.
+  La clave «Gemini API Key APRENDIZ» ya existe: no crear otra.
+- Prompt de razonamiento: descarta pasajes que no responden, respuesta
+  completa y estructurada (220-380 palabras), listas con viñetas solo
+  desde los pasajes, cita en línea por afirmación, rechazo exacto si
+  no está en los libros. 4 pasajes de evidencia, `maxOutputTokens` 900.
+- Interfaz: síntesis primero con párrafos/viñetas, «Citas y pasajes»
+  plegable (<details>) con cita y extracto, spinner + «Despertando el
+  servidor…» y reintento visible, móvil primero.
+
+Despliegue v4 (Supervisor/Asus): copiar el bundle COMPLETO al repo
+backend —incluidos `public/js/agent.js`, `public/js/chat.js`,
+`public/js/corpus.js` y `server/handlers.js` (en v3 quedaron archivos
+v2 en el backend y el despliegue fue parcial)— y el frontend a Pages.
+Verificación 3/3 en vivo antes de cerrar: «Hola» (saludo con guía),
+«¿Qué es el pranayama?» (síntesis estructurada + citas plegables,
+`source=gemini` en logs) y «¿Cuál es la capital de Francia?»
+(rechazo limpio sin pasajes). No se cierra hasta ver síntesis + citas
+en vivo y que David lo pruebe en el teléfono.
