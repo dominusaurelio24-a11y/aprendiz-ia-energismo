@@ -28,3 +28,14 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
 .muted{color:var(--muted);font-size:.9rem;margin:.6rem 0 0}
 footer{color:var(--muted);font-size:.92rem;padding:0 0 2.2rem}
 @media (max-width:520px){h1{font-size:1.75rem}.logo{width:46px;height:46px}.msg{max-width:94%}#chat-log{max-height:62vh}}
+
+.msg p{margin:.35rem 0}
+.msg ul{margin:.35rem 0 .35rem 1.1rem;padding:0}
+.msg li{margin:.2rem 0}
+.cites{margin-top:.6rem;border-top:1px dashed #e3cf96;padding-top:.45rem}
+.cites summary{cursor:pointer;font-weight:700;color:#8a5a00;min-height:2rem;display:flex;align-items:center}
+.cite{margin:.5rem 0;padding:.55rem .7rem;background:#fff;border:1px solid #f3dfae;border-radius:.7rem}
+.cite strong{font-size:.92rem}
+.cite p{color:#43536b;font-size:.94rem}
+.msg.loading::before{content:'';display:inline-block;width:.85rem;height:.85rem;margin-right:.5rem;vertical-align:-.12rem;border:2px solid #d9c98a;border-top-color:#8a5a00;border-radius:50%;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
