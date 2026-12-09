@@ -8,25 +8,73 @@
 <link rel="stylesheet" href="css/main.css">
 </head>
 <body>
-<header><div class="wrap">
-  <div class="brand">
-    <svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="9" fill="#f59e0b"/><g stroke="#fbbf24" stroke-width="3" stroke-linecap="round"><path d="M24 3v7M24 38v7M3 24h7M38 24h7M9 9l5 5M34 34l5 5M39 9l-5 5M14 34l-5 5"/></g></svg>
-    <div>
-      <span class="badge">Solo desde los 66 libros de la Biblioteca oficial</span>
-      <h1>Aprendiz IA</h1>
-      <p class="subtitle">Ciencia del Energismo</p>
-    </div>
+<header><div class="wrap hero">
+  <div class="hero-text">
+    <span class="badge">Universidad Espiritual Gnóstica · Solo desde los 66 libros</span>
+    <h1>Aprendiz IA</h1>
+    <p class="subtitle">Ciencia del Energismo</p>
+    <p class="tagline">Un camino ordenado para el despertar de la conciencia: pregunta sobre las enseñanzas y respondo solo con lo que dicen los libros de la Biblioteca oficial, con su cita exacta. Si no está en los libros, te lo digo claro.</p>
+    <nav class="path" aria-label="Camino ordenado">
+      <a href="https://www.cienciadelenergismo.org/biblioteca"><strong>01</strong> La Gran Biblioteca<span>Todos los libros, gratuitos</span></a>
+      <a href="https://www.cienciadelenergismo.org/"><strong>02</strong> Ruta de Aprendizaje<span>El camino iniciático ordenado</span></a>
+      <a href="https://www.youtube.com/@CienciadelEnergismo"><strong>03</strong> Videoteca<span>Cátedras y contenido semanal</span></a>
+    </nav>
   </div>
-  <p class="tagline">Pregunta sobre las enseñanzas: respondo solo con lo que dicen los libros, con su cita exacta. Si no está en los libros, te lo digo claro.</p>
-  <p class="tagline">Fuentes oficiales gratuitas: <a href="https://www.cienciadelenergismo.org/biblioteca">Biblioteca</a> · <a href="https://www.youtube.com/@CienciadelEnergismo">Videoteca</a></p>
+  <figure class="apprentice" id="apprentice">
+    <!-- Personaje original v5: figura estoica serena, dibujo propio en SVG,
+         sin copiar imágenes de la web oficial ni de ningún tercero. -->
+    <svg viewBox="0 0 220 260" role="img" aria-label="El Aprendiz, figura estoica serena bajo un sol naciente">
+      <defs>
+        <radialGradient id="halo" cx="50%" cy="38%" r="55%">
+          <stop offset="0%" stop-color="#fde68a"/><stop offset="55%" stop-color="#f59e0b" stop-opacity=".55"/>
+          <stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/>
+        </radialGradient>
+        <linearGradient id="robe" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#fef3c7"/><stop offset="100%" stop-color="#d97706"/>
+        </linearGradient>
+        <linearGradient id="skin" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#f2c79b"/><stop offset="100%" stop-color="#c98a54"/>
+        </linearGradient>
+      </defs>
+      <circle class="halo" cx="110" cy="96" r="92" fill="url(#halo)"/>
+      <g class="rays" stroke="#fbbf24" stroke-width="4" stroke-linecap="round">
+        <path d="M110 8v16M38 34l11 12M182 34l-11 12M16 96h17M187 96h17M44 158l12-9M176 158l-12-9"/>
+      </g>
+      <path d="M52 252c0-52 10-86 30-104 8-7 18-10 28-10s20 3 28 10c20 18 30 52 30 104z" fill="url(#skin)"/>
+      <path d="M52 252c2-44 9-74 24-94l62 44c14 12 24 30 30 50z" fill="url(#robe)"/>
+      <path d="M76 158l62 44" stroke="#92400e" stroke-width="5" stroke-linecap="round"/>
+      <path d="M64 252c8-30 20-52 36-66M156 252c-6-24-16-42-30-54" stroke="#b45309" stroke-width="3" fill="none" opacity=".55"/>
+      <path d="M96 118h28v26c0 8-6 13-14 13s-14-5-14-13z" fill="url(#skin)"/>
+      <ellipse cx="110" cy="86" rx="31" ry="37" fill="url(#skin)"/>
+      <path d="M79 82c-2-26 12-42 31-42s33 16 31 42c-6-16-16-24-31-24s-25 8-31 24z" fill="#5b3a1e"/>
+      <path d="M84 98c3 24 13 38 26 38s23-14 26-38c-8 8-16 12-26 12s-18-4-26-12z" fill="#6b4423"/>
+      <path d="M90 86q7 5 14 0M116 86q7 5 14 0" stroke="#3f2a14" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+      <path d="M110 88v12M102 112q8 4 16 0" stroke="#8a5a2b" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <path d="M62 226c16-8 32-8 48 2 16-10 32-10 48-2v24c-16-8-32-8-48 2-16-10-32-10-48-2z" fill="#fffbeb" stroke="#92400e" stroke-width="3"/>
+      <path d="M110 228v24" stroke="#92400e" stroke-width="3"/>
+      <path d="M72 230c10-4 20-4 30 1M118 231c10-5 20-5 30-1M72 239c10-4 20-4 30 1M118 240c10-5 20-5 30-1" stroke="#d97706" stroke-width="2.5" fill="none"/>
+    </svg>
+    <figcaption>El Aprendiz te acompaña: pregunta y busco en los libros.</figcaption>
+  </figure>
 </div></header>
 <main class="wrap">
   <section class="card">
+    <div id="empty-state">
+      <p class="empty-title">Comienza tu consulta</p>
+      <p>Elige una pregunta o escribe la tuya. Interpreto qué preguntas, busco en los 66 libros y te respondo desarrollado, con citas plegables.</p>
+    </div>
     <div id="chat-log" aria-live="polite"></div>
-    <div class="chips">
+    <div class="chips" id="chips">
       <button type="button" class="chip">¿Qué es el pranayama?</button>
       <button type="button" class="chip">¿Qué dicen los libros sobre la respiración consciente?</button>
       <button type="button" class="chip">¿Qué es el desdoblamiento astral?</button>
+      <button type="button" class="chip">¿Cómo debe alimentarse el aprendiz?</button>
+      <button type="button" class="chip">¿Para qué sirven los amuletos?</button>
+    </div>
+    <div class="chips followups" id="followups" hidden>
+      <button type="button" class="chip follow" data-mode="profundizar">Profundizar</button>
+      <button type="button" class="chip follow" data-mode="ejemplo">Ejemplo del libro</button>
+      <button type="button" class="chip follow" data-mode="sencillo">Más sencillo</button>
     </div>
     <div class="chat-row">
       <input id="chat-input" type="text" placeholder="Escribe tu pregunta…" autocomplete="off" enterkeyhint="send">
