@@ -78,8 +78,10 @@
         citations: [], passages: [], source: 'rules'
       };
     }
-    var top = strong.slice(0, options.maxPassages || 2);
-    var lines = top.map(function (r) {
+    var top = strong.slice(0, options.maxPassages || 4);
+    // Respaldo por reglas: solo 2 extractos en el texto (no muro); los
+    // 4 pasajes viajan igual para Gemini y para «Citas y pasajes».
+    var lines = top.slice(0, 2).map(function (r) {
       return '«' + excerptAround(r.passage.text, terms, 220) + '»\n— ' + CORPUS.citation(r.passage);
     });
     return {
@@ -98,16 +100,20 @@
   // pasajes no responden, debe decir que no está en los libros.
   function geminiPrompt(passages) {
     var evidence = passages.map(function (p, i) {
-      return '[' + (i + 1) + '] ' + CORPUS.citation(p) + '\n' + excerpt(p.text, 700);
+      return '[' + (i + 1) + '] ' + CORPUS.citation(p) + '\n' + excerpt(p.text, 900);
     }).join('\n\n');
     return [
       'Eres el Aprendiz IA de Ciencia del Energismo. Informas, nunca convences ni ruegas.',
       'Responde ÚNICAMENTE desde los pasajes de la Biblioteca oficial que siguen. Nada de conocimiento general ni información externa.',
-      'Cada afirmación lleva su cita exacta: libro → conferencia/sección → página, tal como viene en el pasaje. No inventes páginas.',
-      'Si los pasajes no responden la pregunta, di exactamente: «Información no encontrada en la Biblioteca oficial.»',
-      'Mantén la terminología de la fuente; no presentes inferencias propias como afirmaciones de la Ciencia del Energismo.',
-      'Español sencillo y BREVE: máximo 120 palabras. Primera línea: respuesta corta y clara. Después 2-4 líneas de detalle. NO copies los pasajes enteros ni hagas un muro de texto. Cierra con «Citas:» y la lista de citas exactas usadas.',
-      'Cierra con «Seguir aprendiendo / Ver fuente: ' + SOURCES.biblioteca + '».',
+      'Antes de escribir, razona en silencio: qué pregunta exactamente el usuario, qué pasajes la responden de verdad y cuáles son solo coincidencias de palabras. Descarta los que no responden; nunca pegues un pasaje sin relación con la pregunta.',
+      'Si ningún pasaje responde la pregunta, di exactamente: «Información no encontrada en la Biblioteca oficial.» y nada más.',
+      'Respuesta COMPLETA y estructurada en español claro, entre 220 y 380 palabras (más corta solo si los pasajes dan para menos; nunca rellenes):',
+      '1) Primera línea: la respuesta directa a la pregunta, en una o dos frases.',
+      '2) Explicación: desarrolla el porqué y el cómo según los libros, conectando las ideas de los pasajes entre sí. Si la pregunta pide una lista (alimentos, pasos, clases…), enumera con viñetas «- » TODOS los elementos que aparezcan en los pasajes, sin añadir ninguno de fuera.',
+      '3) Si los pasajes distinguen casos, matices o advertencias, explícalos; si se contradicen en apariencia, dilo y cita ambas partes.',
+      'Cada afirmación lleva su cita en línea, tal como viene en el pasaje: (Libro → sección → p. N). No inventes libros, secciones ni páginas, y no cites un pasaje para algo que no dice.',
+      'Mantén la terminología de la fuente; no presentes inferencias propias como afirmaciones de la Ciencia del Energismo. Explica con tus palabras: no copies los pasajes enteros ni hagas un muro de texto.',
+      'NO añadas al final lista de citas ni enlace a la fuente: la interfaz ya muestra las citas y los pasajes en un apartado plegable.',
       '',
       'PASAJES:',
       evidence || '(sin pasajes: debes rechazar)'
